@@ -2,6 +2,19 @@
 // and linked primary sources. Preprints are not presented as accepted papers.
 window.PUBLICATIONS = [
   {
+    id: 'fastcwm',
+    title: 'FastCWM: Streaming Code World Models That Learn from Their Own Renders',
+    shortTitle: 'FastCWM',
+    authors: 'Hao Wu, Fan Zhang, Yuqi Li, Yizhou Zhao, Yingli Tian, Linsey Pang, Prakhar Mehrotra, Qingsong Wen, Ming-Hsuan Yang',
+    year: 2026, venue: 'arXiv Preprint', areas: ['world', 'multimodal'], selected: true,
+    tags: ['Code world models', 'Streaming video generation', 'Interactive simulation', 'Render-in-the-loop learning'],
+    description: 'Executable scene-code patches and streaming video generation enable interactive simulation, while visual and physical feedback from rendered frames improves the code policy.',
+    figure: { number: 'Overview', width: 2484, height: 1232,
+      description: 'FastCWM turns an anchor image and task into executable scene updates, renders geometric and spectral channels, and generates a causal video rollout with consistent scene details.',
+      source: 'https://arxiv.org/abs/2612.01144', sourceLabel: 'Read on arXiv ↗' },
+    links: { paper: 'https://arxiv.org/abs/2612.01144' }
+  },
+  {
     id: 'weathercraft',
     title: 'Reinforcement-Aligned Probabilistic Weather Forecasting with Discrete Tokens',
     shortTitle: 'WeatherCraft',
