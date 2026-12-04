@@ -180,7 +180,24 @@ html[data-theme="dark"] .paper-card-featured { background: transparent; border-l
   .publication-heading-tools { display: block; } .publication-heading-tools .search-field { width: 100%; }
   .publication-heading-tools .section-title-link { margin-top: 8px; }
 }
+.hero-body .degree-certificate-trigger { color: var(--link); text-decoration: underline dotted; text-underline-offset: 3px; white-space: normal; cursor: zoom-in; }
+.degree-certificate-trigger:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+#degree-certificate-preview { position: fixed; z-index: 95; width: min(360px, calc(100vw - 24px)); padding: 10px; color: var(--text); background: var(--canvas); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 14px 40px rgb(0 0 0 / 18%); }
+.degree-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; margin-bottom: 6px; }
+.degree-preview-header button { border: 0; border-radius: 4px; width: 32px; height: 32px; padding: 0; background: var(--card-soft); color: var(--text); font-size: 1.35rem; }
+.degree-preview-enlarge { display: block; width: 100%; padding: 0; background: none; border: 0; color: var(--muted); cursor: zoom-in; }
+.degree-preview-enlarge img { display: block; width: auto; height: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+.degree-preview-enlarge span { display: block; margin-top: 6px; font-size: .8rem; }
+#degree-certificate-dialog { width: min(740px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100svh - 24px); padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); background: var(--canvas); }
+#degree-certificate-dialog::backdrop { background: rgb(9 17 30 / 82%); }
+#degree-certificate-dialog .figure-dialog-header { gap: 12px; }
+#degree-certificate-dialog .figure-dialog-header h2 { font-size: 1rem; }
+#degree-certificate-dialog .figure-dialog-header button { min-width: 44px; min-height: 44px; }
+.degree-certificate-image { padding: 0 16px; }
+.degree-certificate-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 180px); object-fit: contain; margin: 0 auto; }
+#degree-certificate-dialog .figure-dialog-caption { padding: 12px 16px; font-size: .875rem; }
 @media print {
+  #degree-certificate-preview, #degree-certificate-dialog { display: none !important; }
   .site-header, .filters, .publication-heading-tools, .link-grid, .view-all, .authors-toggle, .news-scroll-hint, #code-demo { display: none !important; }
   .news-window { max-height: none; overflow: visible; padding: 0; }
   .page-content { width: 100%; padding: 0; } .paper-card { break-inside: avoid; }
