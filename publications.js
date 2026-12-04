@@ -12,7 +12,7 @@ window.PUBLICATIONS = [
     figure: { number: 'Overview', width: 2484, height: 1232,
       description: 'FastCWM turns an anchor image and task into executable scene updates, renders geometric and spectral channels, and generates a causal video rollout with consistent scene details.',
       source: 'https://arxiv.org/abs/2612.01144', sourceLabel: 'Read on arXiv ↗' },
-    links: { paper: 'https://arxiv.org/abs/2612.01144' }
+    links: { paper: 'https://arxiv.org/abs/2612.01144', linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7534533124974788608/' }
   },
   {
     id: 'weathercraft',

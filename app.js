@@ -68,7 +68,7 @@ function paperHtml(paper) {
   const linkAttrs = ' target="_blank" rel="noopener noreferrer"';
   const figure = figureThumbnail(paper);
   const title = primaryLink ? `<a href="${safeLink(primaryLink)}"${linkAttrs}>${escapeHtml(paper.title)}</a>` : escapeHtml(paper.title);
-  const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link" href="${safeLink(links[key])}"${linkAttrs}>${label}</a>`).join('');
+  const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights', linkedin: 'LinkedIn' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link" href="${safeLink(links[key])}"${linkAttrs}>${label}</a>`).join('');
   const role = PAPER_ROLES[paper.id] || (paper.authors.startsWith('Hao Wu,') ? 'First Author' : '');
   const preprint = /preprint|review|manuscript/i.test(paper.venue);
   const layout = paper.figure ? '' : 'paper-card-text';
@@ -255,21 +255,6 @@ if (siteHeader && navToggle && primaryNav) {
   mobileNav.addEventListener('change', () => setNavOpen(false));
   setNavOpen(false);
   siteHeader.classList.add('nav-ready');
-}
-
-const newsToggle = document.querySelector('#news-toggle');
-const newsList = document.querySelector('#news-list');
-if (newsToggle && newsList) {
-  const olderUpdates = [...newsList.querySelectorAll('.news-item')].slice(3);
-  function setNewsExpanded(expanded) {
-    if (!expanded && olderUpdates.some(item => item.contains(document.activeElement))) newsToggle.focus({ preventScroll: true });
-    olderUpdates.forEach(item => { item.hidden = !expanded; });
-    newsToggle.setAttribute('aria-expanded', String(expanded));
-    newsToggle.textContent = expanded ? 'Show fewer updates' : 'Show all updates';
-  }
-  setNewsExpanded(false);
-  newsToggle.hidden = olderUpdates.length === 0;
-  newsToggle.addEventListener('click', () => setNewsExpanded(newsToggle.getAttribute('aria-expanded') !== 'true'));
 }
 
 const themeToggle = document.querySelector('#theme-toggle');
