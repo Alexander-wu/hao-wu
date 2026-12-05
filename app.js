@@ -5,7 +5,6 @@ const AREA_LABELS = {
 const AREA_DESCRIPTIONS = {
   selected: 'A selection of my work on learned dynamics, from physical fields to robot videos.',
   accepted: 'Papers accepted or published at peer-reviewed conferences and journals.',
-  all: 'Publications and preprints across my research areas. Browse by topic or search by title and author.',
   world: 'Learning to generate, remember, and predict in visual and interactive worlds.',
   sciml: 'Neural operators, reduced-order dynamics, and generalization to new physical conditions.',
   earth: 'Learning atmospheric and ocean dynamics across spatial and temporal scales.',
@@ -18,7 +17,6 @@ const list = document.querySelector('#publications');
 const figureArea = document.querySelector('main');
 const search = document.querySelector('#paper-search');
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const allButton = document.querySelector('#view-all');
 const papers = window.PUBLICATIONS || [];
 const isAcceptedPaper = paper => Boolean(paper.venue?.trim()) && !/preprint|review|manuscript/i.test(paper.venue);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -141,19 +139,18 @@ function paperHtml(paper) {
 function render() {
   hideFigurePreview();
   const query = search.value.trim().toLowerCase();
-  const scope = query && activeFilter === 'selected' ? 'all' : activeFilter;
+  const scope = activeFilter;
   const matches = papers.filter(paper => {
-    const inArea = scope === 'all' || (scope === 'selected' ? paper.selected : scope === 'accepted' ? isAcceptedPaper(paper) : paper.areas.includes(scope));
+    const inArea = scope === 'selected' ? paper.selected : scope === 'accepted' ? isAcceptedPaper(paper) : paper.areas.includes(scope);
     const text = [paper.title, paper.shortTitle, paper.authors, paper.venue, paper.year, paper.description, ...(paper.tags || [])].join(' ').toLowerCase();
     return inArea && text.includes(query);
   });
   matches.sort((a, b) => scope === 'selected' ? FEATURE_ORDER.indexOf(a.id) - FEATURE_ORDER.indexOf(b.id) : b.year - a.year);
-  list.innerHTML = matches.length ? matches.map(paperHtml).join('') : '<div class="empty-result"><p>No papers match this search.</p><button type="button" id="reset-search">Show all papers</button></div>';
+  list.innerHTML = matches.length ? matches.map(paperHtml).join('') : '<div class="empty-result"><p>No papers match this search.</p><button type="button" id="reset-search">Clear search</button></div>';
   document.querySelector('#area-description').textContent = AREA_DESCRIPTIONS[scope];
   document.querySelector('#result-count').textContent = `${matches.length} ${matches.length === 1 ? 'paper' : 'papers'}`;
-  allButton.hidden = activeFilter !== 'selected' || Boolean(query);
   filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === scope)));
-  document.querySelector('#reset-search')?.addEventListener('click', () => { search.value = ''; setFilter('all'); });
+  document.querySelector('#reset-search')?.addEventListener('click', () => { search.value = ''; render(); });
 }
 function setFilter(filter) { activeFilter = filter; render(); }
 list.addEventListener('click', event => {
@@ -284,10 +281,8 @@ figureArea.addEventListener('click', event => {
 figureDialog.addEventListener('click', event => {
   if (event.target === figureDialog) figureDialog.close();
 });
-allButton.textContent = `View all ${papers.length} papers`;
 filterButtons.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
 search.addEventListener('input', render);
-allButton.addEventListener('click', () => { setFilter('all'); document.querySelector('#research').scrollIntoView({ behavior: 'smooth' }); });
 render();
 
 const siteHeader = document.querySelector('.site-header');
