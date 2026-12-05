@@ -19,13 +19,13 @@
   <link rel="stylesheet" href="styles.css?v=20261105-topics">
   <link rel="stylesheet" href="theme-redblack.css?v=20261121-color-only">
   <link rel="stylesheet" href="homepage-layout.css?v=20261204-emails">
-  <link rel="stylesheet" href="homepage-polish.css?v=20261205-tsail">
+  <link rel="stylesheet" href="homepage-polish.css?v=20261205-entry">
   <link rel="stylesheet" href="publications-layout.css?v=20261205-logos">
   <link rel="icon" href="assets/favicon-cmu-red.png?v=20261128" type="image/png">
   <script src="homepage-polish.js?v=20261205" defer></script>
   <script src="degree-certificate.js?v=20261204" defer></script>
   <script src="scholar-citations.js?v=20261120" defer></script>
-  <script src="publications.js?v=20261204-news" defer></script><script src="research-visuals.js?v=20261105-topics" defer></script><script src="app.js?v=20261205-logos" defer></script>
+  <script src="publications.js?v=20261204-news" defer></script><script src="research-visuals.js?v=20261105-topics" defer></script><script src="app.js?v=20261205-entry" defer></script>
 </head>
 <body><a class="skip-link" href="#research">Skip to publications</a>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -90,6 +90,17 @@
             <div><dt>Journals</dt><dd>IEEE TPAMI, IEEE TKDE, IEEE TEVC, <i>Neurocomputing</i>, and <i>Geophysical Research Letters</i>.</dd></div>
           </dl></details>
         </div>
+            <div class="hero-links">
+              <div class="hero-actions" aria-label="Explore my research">
+                <a class="hero-action hero-action-primary" id="selected-research-link" href="#research">
+                  <span>Selected Research</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                </a>
+                <button class="hero-action hero-action-secondary" type="button" data-code-demo-trigger aria-haspopup="dialog" aria-controls="code-demo" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>
+                  <span>Watch Demo</span>
+                </button>
+              </div>
             <div class="link-grid" aria-label="Academic profiles">
               <a class="info-link" href="https://www.linkedin.com/in/hao-wu-a31986316/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
                 <span class="info-icon" aria-hidden="true">
@@ -122,6 +133,7 @@
                   <img src="assets/github-icon.jpg" alt="">
                 </span>
               </a>
+            </div>
             </div>
 
           </div>
@@ -277,75 +289,50 @@
         </article>
         <article class="experience-card"><div class="experience-logo"><img src="assets/tencent.png" alt="Tencent" class="experience-logo-tencent" loading="lazy"><span class="experience-logo-divider" aria-hidden="true"></span><img src="assets/hunyuan.png" alt="Hunyuan" class="experience-logo-unit" loading="lazy"></div><div class="experience-content"><div class="experience-header"><h3>Research Intern, Tencent TEG</h3><time class="experience-time">Aug. 2023 – Jul. 2025</time></div><p class="experience-meta">Hunyuan · USTC–Tencent Joint Training</p><p class="experience-meta">Collaborator <a href="https://weiyan-wang.github.io/" target="_blank" rel="noopener noreferrer">Weiyan Wang</a></p><p class="experience-desc">Efficient attention and reinforcement learning for visual modeling.</p></div></article></div></section>
 
-    <section class="section-block">
+    <section id="collaborations" class="section-block">
       <div class="section-title-row">
         <h2><span class="heading-accent">Close</span> Research Collaborations</h2>
-        
       </div>
-      <div class="experience-grid">
-        <article class="experience-card">
-          <div class="experience-logo" aria-label="UC Merced and Google DeepMind">
-            <img class="experience-logo-ucm" src="assets/uc-merced.png" alt="UC Merced">
-            <span class="experience-logo-divider" aria-hidden="true"></span>
-            <img class="experience-logo-deepmind" src="assets/google-deepmind.svg" alt="Google DeepMind">
-          </div>
-          <div class="experience-content">
-            <div class="experience-header">
-              <h3>Research Collaborator — Video Generation</h3>
-              <span class="experience-time">Jun. 2026 - Present</span>
+      <div class="collaboration-grid">
+        <article class="collaboration-card">
+          <div class="collaboration-identity">
+            <div class="collaboration-logo" aria-label="UC Merced and Google DeepMind">
+              <img class="experience-logo-ucm" src="assets/uc-merced.png" alt="UC Merced" loading="lazy">
+              <span class="experience-logo-divider" aria-hidden="true"></span>
+              <img class="experience-logo-deepmind" src="assets/google-deepmind.svg" alt="Google DeepMind" loading="lazy">
             </div>
-            <p class="experience-meta">
-              <a href="https://scholar.google.com/citations?hl=en&amp;user=p9-ohHsAAAAJ" target="_blank" rel="noreferrer">Prof. Ming-Hsuan Yang</a>
-              · UC Merced &amp; Google DeepMind
-            </p>
-            <p class="experience-desc">
-              Latest collaboration: <a class="experience-project-link" href="https://alexander-wu.github.io/FastCWM/">FastCWM</a>,
-              streaming code world models that learn from their own renders.
-            </p>
+            <span class="collaboration-time">Jun. 2026 - Present</span>
+            <h3><a href="https://scholar.google.com/citations?hl=en&amp;user=p9-ohHsAAAAJ" target="_blank" rel="noreferrer">Prof. Ming-Hsuan Yang</a></h3>
+            <p class="collaboration-affiliation">UC Merced &amp; Google DeepMind</p>
+            <p class="collaboration-role">Research Collaborator — Video Generation</p>
           </div>
+          <p class="collaboration-project">Latest collaboration: <a class="experience-project-link" href="https://alexander-wu.github.io/FastCWM/">FastCWM</a>, streaming code world models that learn from their own renders.</p>
         </article>
-
-        <article class="experience-card" id="collaboration-qingsong-wen">
-          <div class="experience-logo" aria-label="Squirrel AI">
-            <img class="experience-logo-single" src="assets/squirrel-ai-logo.png" alt="Squirrel AI · 松鼠 AI" loading="lazy">
-          </div>
-          <div class="experience-content">
-            <div class="experience-header">
-              <h3>Research Collaborator — LLMs for Education</h3>
-              <span class="experience-time">Sep. 2026 - Present</span>
+        <article class="collaboration-card" id="collaboration-qingsong-wen">
+          <div class="collaboration-identity">
+            <div class="collaboration-logo" aria-label="Squirrel AI">
+              <img class="experience-logo-single" src="assets/squirrel-ai-logo.png" alt="Squirrel AI · 松鼠 AI" loading="lazy">
             </div>
-            <p class="experience-meta">
-              <a href="https://sites.google.com/site/qingsongwen8/home" target="_blank" rel="noreferrer">Dr. Qingsong Wen</a>
-              · Squirrel AI<span class="program-cn" lang="zh-CN">（松鼠 AI）</span>
-            </p>
-            <p class="experience-desc">
-              Recent technical report: <span class="experience-project-link">LAM-Diag: A Large Language Model for Mathematical Error Diagnosis</span>.
-              Multimodal error diagnosis and evidence-grounded instructional feedback, with reinforcement learning and self-improvement.
-            </p>
+            <span class="collaboration-time">Sep. 2026 - Present</span>
+            <h3><a href="https://sites.google.com/site/qingsongwen8/home" target="_blank" rel="noreferrer">Dr. Qingsong Wen</a></h3>
+            <p class="collaboration-affiliation">Squirrel AI<span class="program-cn" lang="zh-CN">（松鼠 AI）</span></p>
+            <p class="collaboration-role">Research Collaborator — LLMs for Education</p>
           </div>
+          <p class="collaboration-project">Recent technical report: <span class="experience-project-link">LAM-Diag: A Large Language Model for Mathematical Error Diagnosis</span>. Multimodal error diagnosis and evidence-grounded instructional feedback, with reinforcement learning and self-improvement.</p>
         </article>
-
-        <article class="experience-card">
-          <div class="experience-logo experience-logo-partners" aria-label="HKUST and Boson AI">
-            <img class="experience-logo-hkust" src="assets/hkust.svg" alt="Hong Kong University of Science and Technology">
-            <span class="experience-logo-divider" aria-hidden="true"></span>
-            <img class="experience-logo-boson" src="assets/boson-ai.svg" alt="Boson AI">
-          </div>
-          <div class="experience-content">
-            <div class="experience-header">
-              <h3>Research Collaborator — Spatiotemporal Predictive Learning</h3>
-              <span class="experience-time">Dec. 2023 - Jun. 2025</span>
+        <article class="collaboration-card">
+          <div class="collaboration-identity">
+            <div class="collaboration-logo" aria-label="HKUST and Boson AI">
+              <img class="experience-logo-hkust" src="assets/hkust.svg" alt="Hong Kong University of Science and Technology" loading="lazy">
+              <span class="experience-logo-divider" aria-hidden="true"></span>
+              <img class="experience-logo-boson" src="assets/boson-ai.svg" alt="Boson AI" loading="lazy">
             </div>
-            <p class="experience-meta">
-              <a href="https://scholar.google.com/citations?user=P4G6H7oAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Dr. Xingjian Shi</a>
-              · Ph.D., HKUST · Boson AI (at the time)
-            </p>
-            <p class="experience-desc">
-              Close collaboration on physical spatiotemporal forecasting, including
-              <span class="experience-project-link" title="Manuscript under review">BeamVQ</span>,
-              a metric-guided latent-search framework.
-            </p>
+            <span class="collaboration-time">Dec. 2023 - Jun. 2025</span>
+            <h3><a href="https://scholar.google.com/citations?user=P4G6H7oAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Dr. Xingjian Shi</a></h3>
+            <p class="collaboration-affiliation">Ph.D., HKUST · Boson AI (at the time)</p>
+            <p class="collaboration-role">Research Collaborator — Spatiotemporal Predictive Learning</p>
           </div>
+          <p class="collaboration-project">Close collaboration on physical spatiotemporal forecasting, including <span class="experience-project-link" title="Manuscript under review">BeamVQ</span>, a metric-guided latent-search framework.</p>
         </article>
       </div>
     </section>
