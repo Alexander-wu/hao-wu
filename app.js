@@ -286,10 +286,6 @@ allButton.textContent = `View all ${papers.length} papers`;
 filterButtons.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
 search.addEventListener('input', render);
 allButton.addEventListener('click', () => { setFilter('all'); document.querySelector('#research').scrollIntoView({ behavior: 'smooth' }); });
-document.querySelector('#selected-research-link')?.addEventListener('click', () => {
-  search.value = '';
-  setFilter('selected');
-});
 render();
 
 const siteHeader = document.querySelector('.site-header');
@@ -334,17 +330,15 @@ themeToggle.addEventListener('click', () => {
 syncThemeLabel();
 
 const demoTrigger = document.querySelector('#code-demo-trigger');
-const demoTriggers = [...document.querySelectorAll('#code-demo-trigger, [data-code-demo-trigger]')];
 const demoPanel = document.querySelector('#code-demo');
 const demoVideo = demoPanel.querySelector('video');
 const demoClose = demoPanel.querySelector('.code-demo-close');
 let demoPinned = false;
 let demoHideTimer;
-let demoOwner = demoTrigger;
 
 function placeDemo() {
   if (demoPanel.hidden || document.fullscreenElement) return;
-  const trigger = demoOwner.getBoundingClientRect();
+  const trigger = demoTrigger.getBoundingClientRect();
   if (trigger.bottom < 0 || trigger.top > window.innerHeight) {
     hideDemo();
     return;
@@ -361,12 +355,11 @@ function placeDemo() {
   demoPanel.style.top = Math.max(edge, Math.min(top, window.innerHeight - panel.height - edge)) + 'px';
 }
 
-function showDemo(pin = false, owner = demoTrigger) {
+function showDemo(pin = false) {
   clearTimeout(demoHideTimer);
-  demoOwner = owner;
   demoPinned ||= pin;
   demoPanel.hidden = false;
-  demoTriggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(trigger === demoOwner)));
+  demoTrigger.setAttribute('aria-expanded', 'true');
   placeDemo();
   if (!demoPanel.hidden && pin) {
     demoVideo.play().catch(() => {}); // Native play controls remain available when autoplay is blocked.
@@ -378,8 +371,8 @@ function hideDemo(restoreFocus = false) {
   demoPinned = false;
   demoVideo.pause();
   demoPanel.hidden = true;
-  demoTriggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
-  if (restoreFocus) demoOwner.focus({ preventScroll: true });
+  demoTrigger.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) demoTrigger.focus({ preventScroll: true });
 }
 
 function scheduleHideDemo() {
@@ -395,22 +388,22 @@ demoTrigger.addEventListener('pointerenter', event => {
 demoTrigger.addEventListener('pointerleave', scheduleHideDemo);
 demoPanel.addEventListener('pointerenter', () => clearTimeout(demoHideTimer));
 demoPanel.addEventListener('pointerleave', scheduleHideDemo);
-demoTriggers.forEach(trigger => trigger.addEventListener('click', event => {
-  if (demoPinned && demoOwner === trigger) { hideDemo(); return; }
-  showDemo(true, trigger);
+demoTrigger.addEventListener('click', event => {
+  if (demoPinned) { hideDemo(); return; }
+  showDemo(true);
   if (event.detail === 0) demoClose.focus({ preventScroll: true });
-}));
+});
 demoVideo.addEventListener('pointerdown', () => { demoPinned = true; });
 demoVideo.addEventListener('loadedmetadata', placeDemo);
 demoClose.addEventListener('click', () => hideDemo(true));
 document.addEventListener('pointerdown', event => {
-  if (!demoPanel.hidden && !demoPanel.contains(event.target) && !demoTriggers.some(trigger => trigger.contains(event.target))) hideDemo();
+  if (!demoPanel.hidden && !demoPanel.contains(event.target) && !demoTrigger.contains(event.target)) hideDemo();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !demoPanel.hidden) hideDemo(demoPanel.contains(document.activeElement));
 });
 demoPanel.addEventListener('focusout', event => {
-  if (event.relatedTarget && !demoPanel.contains(event.relatedTarget) && !demoTriggers.includes(event.relatedTarget)) hideDemo();
+  if (event.relatedTarget && !demoPanel.contains(event.relatedTarget) && event.relatedTarget !== demoTrigger) hideDemo();
 });
 window.addEventListener('resize', placeDemo);
 window.addEventListener('scroll', placeDemo, { passive: true });
