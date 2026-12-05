@@ -4,6 +4,7 @@ const AREA_LABELS = {
 };
 const AREA_DESCRIPTIONS = {
   selected: 'A selection of my work on learned dynamics, from physical fields to robot videos.',
+  accepted: 'Papers accepted or published at peer-reviewed conferences and journals.',
   all: 'Publications and preprints across my research areas. Browse by topic or search by title and author.',
   world: 'Learning to generate, remember, and predict in visual and interactive worlds.',
   sciml: 'Neural operators, reduced-order dynamics, and generalization to new physical conditions.',
@@ -19,6 +20,7 @@ const search = document.querySelector('#paper-search');
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const allButton = document.querySelector('#view-all');
 const papers = window.PUBLICATIONS || [];
+const isAcceptedPaper = paper => Boolean(paper.venue?.trim()) && !/preprint|review|manuscript/i.test(paper.venue);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const assetUrl = name => window.INLINE_ASSETS?.[name] || `assets/${name}`;
 const safeLink = url => /^https?:\/\//.test(url || '') ? escapeHtml(url) : '';
@@ -113,7 +115,7 @@ const CONFERENCE_LOGOS = {
   }
 };
 function conferenceLogoHtml(paper) {
-  if (/preprint|review|manuscript/i.test(paper.venue)) return '';
+  if (!isAcceptedPaper(paper)) return '';
   const venue = paper.venue.split(' · ')[0];
   const logo = CONFERENCE_LOGOS[`${venue}:${paper.year}`] || CONFERENCE_LOGOS[venue];
   if (!logo) return '';
@@ -129,7 +131,7 @@ function paperHtml(paper) {
   const primaryKey = links.project ? 'project' : (links.paper ? 'paper' : 'code');
   const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights', linkedin: 'LinkedIn' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link${key === primaryKey ? ' paper-link-primary' : ''}" href="${safeLink(links[key])}"${linkAttrs}>${publicationLinkIcon(key)}<span>${label}</span></a>`).join('');
   const role = PAPER_ROLES[paper.id] || (paper.authors.startsWith('Hao Wu,') ? 'First Author' : '');
-  const preprint = /preprint|review|manuscript/i.test(paper.venue);
+  const preprint = !isAcceptedPaper(paper);
   const layout = paper.figure ? '' : 'paper-card-text';
   const collapseAuthors = paper.authors.length > 180;
   const authorsId = `authors-${escapeHtml(paper.id)}`;
@@ -141,7 +143,7 @@ function render() {
   const query = search.value.trim().toLowerCase();
   const scope = query && activeFilter === 'selected' ? 'all' : activeFilter;
   const matches = papers.filter(paper => {
-    const inArea = scope === 'all' || (scope === 'selected' ? paper.selected : paper.areas.includes(scope));
+    const inArea = scope === 'all' || (scope === 'selected' ? paper.selected : scope === 'accepted' ? isAcceptedPaper(paper) : paper.areas.includes(scope));
     const text = [paper.title, paper.shortTitle, paper.authors, paper.venue, paper.year, paper.description, ...(paper.tags || [])].join(' ').toLowerCase();
     return inArea && text.includes(query);
   });
@@ -462,6 +464,7 @@ if (window.RESEARCH_VISUALS) {
 
   filterButtons.forEach(button => {
     const visual = window.RESEARCH_VISUALS[button.dataset.filter];
+    if (!visual) return; // Status filters have an icon but no topic artwork.
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.setAttribute('aria-hidden', 'true');
