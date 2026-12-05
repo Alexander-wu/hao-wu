@@ -62,20 +62,31 @@ function figureThumbnail(paper) {
     <div class="paper-gallery-footer">${caption}</div>
   </div>`;
 }
+function publicationLinkIcon(key) {
+  const paths = {
+    paper: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h6"/>',
+    project: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/>',
+    data: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+    linkedin: '<path d="M8 12v8M4 12v8M4 8v.01M8 15c0-5 8-5 8 0v5M16 4h4v4M12 12l8-8"/>'
+  };
+  return `<svg class="paper-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[key] || ''}</svg>`;
+}
 function paperHtml(paper) {
   const links = paper.links || {};
   const primaryLink = links.project || links.paper || links.code;
   const linkAttrs = ' target="_blank" rel="noopener noreferrer"';
   const figure = figureThumbnail(paper);
   const title = primaryLink ? `<a href="${safeLink(primaryLink)}"${linkAttrs}>${escapeHtml(paper.title)}</a>` : escapeHtml(paper.title);
-  const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights', linkedin: 'LinkedIn' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link" href="${safeLink(links[key])}"${linkAttrs}>${label}</a>`).join('');
+  const primaryKey = links.project ? 'project' : (links.paper ? 'paper' : 'code');
+  const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights', linkedin: 'LinkedIn' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link${key === primaryKey ? ' paper-link-primary' : ''}" href="${safeLink(links[key])}"${linkAttrs}>${publicationLinkIcon(key)}<span>${label}</span></a>`).join('');
   const role = PAPER_ROLES[paper.id] || (paper.authors.startsWith('Hao Wu,') ? 'First Author' : '');
   const preprint = /preprint|review|manuscript/i.test(paper.venue);
   const layout = paper.figure ? '' : 'paper-card-text';
   const collapseAuthors = paper.authors.length > 180;
   const authorsId = `authors-${escapeHtml(paper.id)}`;
   const authorsToggle = collapseAuthors ? `<button type="button" class="authors-toggle" aria-controls="${authorsId}" aria-expanded="false">Show all authors</button>` : '';
-  return `<article class="paper-card ${paper.selected ? 'paper-card-featured' : ''} ${layout}">${figure}<div class="paper-content"><h3 class="paper-title">${title}</h3><p id="${authorsId}" class="paper-authors${collapseAuthors ? ' authors-collapsed' : ''}" title="${escapeHtml(paper.authors)}">${authorsHtml(paper.authors)}</p>${authorsToggle}${paper.authorNote ? `<small class="paper-author-note">${escapeHtml(paper.authorNote)}</small>` : ''}<div class="paper-meta"><span class="paper-venue ${preprint ? 'paper-venue-review' : 'paper-venue-accepted'}">${escapeHtml(paper.venue)} ${paper.year}</span>${role ? `<span class="paper-role ${role === 'Corresponding Author' ? 'paper-role-corresponding' : ''}">${role}</span>` : ''}<span class="paper-area">${escapeHtml(AREA_LABELS[paper.areas[0]])}</span></div>${paper.description ? `<p class="paper-description">${escapeHtml(paper.description)}</p>` : ''}<div class="paper-links">${paperLinks}</div></div></article>`;
+  return `<article data-paper-id="${escapeHtml(paper.id)}" class="paper-card ${paper.selected ? 'paper-card-featured' : ''} ${layout}">${figure}<div class="paper-content"><div class="paper-meta"><span class="paper-venue ${preprint ? 'paper-venue-review' : 'paper-venue-accepted'}">${escapeHtml(paper.venue)} ${paper.year}</span>${role ? `<span class="paper-role ${role === 'Corresponding Author' ? 'paper-role-corresponding' : ''}">${role}</span>` : ''}<span class="paper-area">${escapeHtml(AREA_LABELS[paper.areas[0]])}</span></div><h3 class="paper-title">${title}</h3><p id="${authorsId}" class="paper-authors${collapseAuthors ? ' authors-collapsed' : ''}" title="${escapeHtml(paper.authors)}">${authorsHtml(paper.authors)}</p>${authorsToggle}${paper.authorNote ? `<small class="paper-author-note">${escapeHtml(paper.authorNote)}</small>` : ''}${paper.description ? `<p class="paper-description">${escapeHtml(paper.description)}</p>` : ''}<div class="paper-links">${paperLinks}</div></div></article>`;
 }
 function render() {
   hideFigurePreview();
