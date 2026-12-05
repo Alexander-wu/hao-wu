@@ -1,0 +1,117 @@
+[
+  {
+    "venue": "neurips",
+    "file": "assets/venues/neurips.svg",
+    "source_page": "https://neurips.cc/",
+    "download_url": "https://neurips.cc/static/core/img/NeurIPS-logo.svg",
+    "bytes": 36284,
+    "viewBox": "0 0 59.671822 26.738739",
+    "width": "59.671822",
+    "height": "26.738739",
+    "sha256": "b582019d2789b6706dde66b046e6ffc8c7a5d029a609bd1783eb392e8ea34fce",
+    "modifications": "Added viewBox matching original width/height for proportional browser scaling; all paths and colors unchanged.",
+    "dimensions": {
+      "width": 59.671822,
+      "height": 26.738739
+    },
+    "file_sha256": "82926180e5b00b94e3fb5d7d505a510f9243776820a88bcf58d50b9a0367af26",
+    "visual_check": "Rendered using macOS Quick Look and inspected; generic conference logo without year."
+  },
+  {
+    "venue": "icml",
+    "file": "assets/venues/icml.svg",
+    "source_page": "https://icml.cc/Conferences/2026/Press",
+    "download_url": "https://icml.cc/media/Press/ICML-logo.svg",
+    "bytes": 25856,
+    "viewBox": "0 0 276.85013 95.665329",
+    "width": "276.85013",
+    "height": "95.665329",
+    "sha256": "b42f6d492543f794bc1ffd7eacdb1579a8b6ea352b806cc933c0b65576520da3",
+    "modifications": "none",
+    "dimensions": {
+      "width": 276.85013,
+      "height": 95.665329
+    },
+    "file_sha256": "b42f6d492543f794bc1ffd7eacdb1579a8b6ea352b806cc933c0b65576520da3",
+    "visual_check": "Rendered using macOS Quick Look and inspected; generic conference logo without year."
+  },
+  {
+    "venue": "iclr",
+    "file": "assets/venues/iclr.svg",
+    "source_page": "https://iclr.cc/",
+    "download_url": "https://iclr.cc/static/core/img/ICLR-logo.svg",
+    "bytes": 8653,
+    "viewBox": "0 0 281.93533 84.349419",
+    "width": "281.93533",
+    "height": "84.349419",
+    "sha256": "4f13044841d3450c51ea4200da1e0414d3dc22a61902775263e7fc3f21cdcca5",
+    "modifications": "none",
+    "dimensions": {
+      "width": 281.93533,
+      "height": 84.349419
+    },
+    "file_sha256": "4f13044841d3450c51ea4200da1e0414d3dc22a61902775263e7fc3f21cdcca5",
+    "visual_check": "Rendered using macOS Quick Look and inspected; generic conference logo without year."
+  },
+  {
+    "venue": "aaai",
+    "file": "assets/venues/aaai.svg",
+    "source_page": "https://aaai.org/about-aaai/aaai-logos/",
+    "download_url": "https://aaai.org/wp-content/uploads/2024/03/AAAI-Logo-Title-FullColor.svg",
+    "bytes": 13619,
+    "viewBox": "0 0 1000 235",
+    "width": null,
+    "height": null,
+    "sha256": "9bf3449f20701c8b6fa8952c422260d8f440297fee080a0d3b18e18492ebf15d",
+    "modifications": "none",
+    "dimensions": {
+      "width": 1000.0,
+      "height": 235.0
+    },
+    "file_sha256": "9bf3449f20701c8b6fa8952c422260d8f440297fee080a0d3b18e18492ebf15d",
+    "visual_check": "Rendered using macOS Quick Look and inspected; generic conference logo without year."
+  },
+  {
+    "key": "kdd",
+    "file": "site/assets/venues/kdd.png",
+    "source_page": "https://kdd.org/",
+    "download_url": "https://kdd.org/images/kdd.png",
+    "note": "Official yearless SIGKDD site mark. White KDD lettering on transparency: display on a dark neutral background. Suitable for KDD 2024, 2025, and 2026.",
+    "width": 130,
+    "height": 74,
+    "mode": "RGBA",
+    "bytes": 8480,
+    "sha256": "9b1c8374b4bad685297ba4834e036de4829816a774ad41f0b6898c7f909d70d7",
+    "downloaded_at": "2026-12-05",
+    "modified": false
+  },
+  {
+    "key": "iccv-2025",
+    "file": "site/assets/venues/iccv-2025.png",
+    "source_page": "https://iccv.exhibitprospectus.com/",
+    "download_url": "https://iccv.exhibitprospectus.com/wp-content/uploads/2025/02/ICCV-2025-Logo-Color-768x212.png",
+    "note": "Official ICCV 2025 exhibitor prospectus logo. Visually verified Honolulu, Hawaii and Oct 19–23, 2025. Rejected current conference navbar SVG because it may refer to a later edition.",
+    "width": 768,
+    "height": 212,
+    "mode": "RGBA",
+    "bytes": 36331,
+    "sha256": "a9fb14b1514724e5f5fe739da2c69f5da073e91dfcf45b4b826411153f332eca",
+    "downloaded_at": "2026-12-05",
+    "modified": false
+  },
+  {
+    "key": "acm-mm-2024",
+    "file": "site/assets/venues/acm-mm-2024.png",
+    "source_page": "https://2024.acmmm.org/",
+    "download_url": "https://2024.acmmm.org/img/mm_logo_nobg.9dc2d630.png",
+    "asset_reference": "https://2024.acmmm.org/js/chunk-bf44aa90.9f81a962.js",
+    "note": "Official ACM Multimedia 2024 site header logo; visually verified Melbourne, Australia 2024.",
+    "width": 392,
+    "height": 221,
+    "mode": "RGBA",
+    "bytes": 61729,
+    "sha256": "ae1342b4c079d81edb75b5d7eb65cf5ad1f68d1f6314d15071b508b5643a8b36",
+    "downloaded_at": "2026-12-05",
+    "modified": false
+  }
+]

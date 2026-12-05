@@ -72,11 +72,59 @@ function publicationLinkIcon(key) {
   };
   return `<svg class="paper-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[key] || ''}</svg>`;
 }
+// Logos are paired with the unchanged venue label; manuscript/preprint rows
+// deliberately have no conference identity. Paths are local to avoid hotlinking.
+const CONFERENCE_LOGOS = {
+  "NeurIPS": {
+    "asset": "venues/neurips.svg",
+    "width": 60,
+    "height": 27
+  },
+  "ICML": {
+    "asset": "venues/icml.svg",
+    "width": 277,
+    "height": 96
+  },
+  "ICLR": {
+    "asset": "venues/iclr.svg",
+    "width": 282,
+    "height": 84
+  },
+  "AAAI": {
+    "asset": "venues/aaai.svg",
+    "width": 1000,
+    "height": 235
+  },
+  "KDD": {
+    "asset": "venues/kdd.png",
+    "width": 130,
+    "height": 74,
+    "dark": true
+  },
+  "ICCV:2025": {
+    "asset": "venues/iccv-2025.png",
+    "width": 768,
+    "height": 212
+  },
+  "ACM Multimedia:2024": {
+    "asset": "venues/acm-mm-2024.png",
+    "width": 392,
+    "height": 221
+  }
+};
+function conferenceLogoHtml(paper) {
+  if (/preprint|review|manuscript/i.test(paper.venue)) return '';
+  const venue = paper.venue.split(' · ')[0];
+  const logo = CONFERENCE_LOGOS[`${venue}:${paper.year}`] || CONFERENCE_LOGOS[venue];
+  if (!logo) return '';
+  return `<span class="paper-conference-logo${logo.dark ? ' paper-conference-logo-dark' : ''}" aria-hidden="true"><img src="${assetUrl(logo.asset)}" width="${logo.width}" height="${logo.height}" alt="" loading="lazy" decoding="async"></span>`;
+}
 function paperHtml(paper) {
   const links = paper.links || {};
   const primaryLink = links.project || links.paper || links.code;
   const linkAttrs = ' target="_blank" rel="noopener noreferrer"';
   const figure = figureThumbnail(paper);
+  const conferenceLogo = conferenceLogoHtml(paper);
   const title = primaryLink ? `<a href="${safeLink(primaryLink)}"${linkAttrs}>${escapeHtml(paper.title)}</a>` : escapeHtml(paper.title);
   const primaryKey = links.project ? 'project' : (links.paper ? 'paper' : 'code');
   const paperLinks = Object.entries({ paper: 'Paper', project: 'Project Page', code: 'Code', data: 'Data & Weights', linkedin: 'LinkedIn' }).filter(([key]) => links[key]).map(([key, label]) => `<a class="paper-link${key === primaryKey ? ' paper-link-primary' : ''}" href="${safeLink(links[key])}"${linkAttrs}>${publicationLinkIcon(key)}<span>${label}</span></a>`).join('');
@@ -86,7 +134,7 @@ function paperHtml(paper) {
   const collapseAuthors = paper.authors.length > 180;
   const authorsId = `authors-${escapeHtml(paper.id)}`;
   const authorsToggle = collapseAuthors ? `<button type="button" class="authors-toggle" aria-controls="${authorsId}" aria-expanded="false">Show all authors</button>` : '';
-  return `<article data-paper-id="${escapeHtml(paper.id)}" class="paper-card ${paper.selected ? 'paper-card-featured' : ''} ${layout}">${figure}<div class="paper-content"><div class="paper-meta"><span class="paper-venue ${preprint ? 'paper-venue-review' : 'paper-venue-accepted'}">${escapeHtml(paper.venue)} ${paper.year}</span>${role ? `<span class="paper-role ${role === 'Corresponding Author' ? 'paper-role-corresponding' : ''}">${role}</span>` : ''}<span class="paper-area">${escapeHtml(AREA_LABELS[paper.areas[0]])}</span></div><h3 class="paper-title">${title}</h3><p id="${authorsId}" class="paper-authors${collapseAuthors ? ' authors-collapsed' : ''}" title="${escapeHtml(paper.authors)}">${authorsHtml(paper.authors)}</p>${authorsToggle}${paper.authorNote ? `<small class="paper-author-note">${escapeHtml(paper.authorNote)}</small>` : ''}${paper.description ? `<p class="paper-description">${escapeHtml(paper.description)}</p>` : ''}<div class="paper-links">${paperLinks}</div></div></article>`;
+  return `<article data-paper-id="${escapeHtml(paper.id)}" class="paper-card ${paper.selected ? 'paper-card-featured' : ''} ${layout}">${figure}<div class="paper-content"><div class="paper-meta${conferenceLogo ? ' paper-meta-with-logo' : ''}">${conferenceLogo}<span class="paper-venue ${preprint ? 'paper-venue-review' : 'paper-venue-accepted'}">${escapeHtml(paper.venue)} ${paper.year}</span>${role ? `<span class="paper-role ${role === 'Corresponding Author' ? 'paper-role-corresponding' : ''}">${role}</span>` : ''}<span class="paper-area">${escapeHtml(AREA_LABELS[paper.areas[0]])}</span></div><h3 class="paper-title">${title}</h3><p id="${authorsId}" class="paper-authors${collapseAuthors ? ' authors-collapsed' : ''}" title="${escapeHtml(paper.authors)}">${authorsHtml(paper.authors)}</p>${authorsToggle}${paper.authorNote ? `<small class="paper-author-note">${escapeHtml(paper.authorNote)}</small>` : ''}${paper.description ? `<p class="paper-description">${escapeHtml(paper.description)}</p>` : ''}<div class="paper-links">${paperLinks}</div></div></article>`;
 }
 function render() {
   hideFigurePreview();
